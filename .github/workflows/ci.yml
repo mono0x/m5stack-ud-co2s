@@ -8,9 +8,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 permissions: {}
+defaults:
+  run:
+    shell: bash
+
 jobs:
   check:
-    runs-on: ubuntu-latest
+    name: check
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -33,7 +38,8 @@ jobs:
           HK_PKL_BACKEND: pklr
 
   build:
-    runs-on: ubuntu-latest
+    name: build
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       contents: read
