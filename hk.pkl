@@ -1,6 +1,6 @@
-amends "package://github.com/jdx/hk/releases/download/v2.5.0/hk@2.5.0#/Config.pkl"
+amends "hk:/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.5.0/hk@2.5.0#/Builtins.pkl"
+import "hk:/Builtins.pkl"
 
 local linters = new Mapping<String, Step> {
   ["clang-format"] = Builtins.clang_format
@@ -21,7 +21,9 @@ local linters = new Mapping<String, Step> {
     check_diff = "hk util sarif-diff -- jactionlint --format sarif {{files}}"
     fix = "jactionlint --fix {{files}}"
   }
-  ["pkl"] = Builtins.pkl
+  ["pkl"] = (Builtins.pkl) {
+    check = "pkl eval --external-module-reader 'hk=mise exec -- hk read' {{ files }} >/dev/null"
+  }
   ["pkl-format"] = Builtins.pkl_format
   ["secretlint"] {
     glob = "**/*"
