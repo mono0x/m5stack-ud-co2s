@@ -2,13 +2,16 @@ amends "hk:/Config.pkl"
 
 import "hk:/Builtins.pkl"
 
-local linters = new Mapping<String, Step> {
+local checkers = new Mapping<String, Step> {
   ["clang-format"] = Builtins.clang_format
   ["cppcheck"] {
     depends = List("clang-format")
     glob = "**/*.{cpp,h}"
-    check =
-      "cppcheck --quiet --error-exitcode=1 --language=c++ --std=c++11 --enable=warning,style,performance,portability --inline-suppr --suppress=missingIncludeSystem --suppress=assertWithSideEffect:test/* {{ files }}"
+    check = new CommandSpec {
+      command =
+        "cppcheck --quiet --error-exitcode=1 --language=c++ --std=c++11 --enable=warning,style,performance,portability --inline-suppr --suppress=missingIncludeSystem --suppress=assertWithSideEffect:test/* {{ files }}"
+      effect = "read"
+    }
   }
   ["dprint"] = (Builtins.dprint) {
     glob = "**/*.{json,jsonc,md,yaml,yml,toml}"
@@ -17,27 +20,40 @@ local linters = new Mapping<String, Step> {
     glob = List(".github/workflows/*.yml", ".github/workflows/*.yaml")
     batch = true
     diagnostic_format = "sarif"
-    check = "jactionlint --format sarif {{files}}"
-    check_diff = "hk util sarif-diff -- jactionlint --format sarif {{files}}"
-    fix = "jactionlint --fix {{files}}"
+    check = new CommandSpec {
+      command = "jactionlint --format sarif {{files}}"
+      effect = "read"
+    }
+    check_diff = new CommandSpec {
+      command = "hk util sarif-diff -- jactionlint --format sarif {{files}}"
+      effect = "read"
+    }
+    fix = new CommandSpec {
+      command = "jactionlint --fix {{files}}"
+      effect = "write"
+    }
   }
   ["pkl"] = (Builtins.pkl) {
-    check = "pkl eval --external-module-reader 'hk=mise exec -- hk read' {{ files }} >/dev/null"
+    check = new CommandSpec {
+      command = "pkl eval --external-module-reader 'hk=mise exec -- hk read' {{ files }} >/dev/null"
+      effect = "read"
+    }
   }
   ["pkl-format"] = Builtins.pkl_format
   ["secretlint"] {
     glob = "**/*"
-    check = "mise exec -- secretlint --no-glob {{ files }}"
+    check = new CommandSpec {
+      command = "mise exec -- secretlint --no-glob {{ files }}"
+      effect = "read"
+    }
   }
-}
-
-local checkers = new Mapping<String, Step> {
-  ...linters
-
   ["test"] {
     depends = List("clang-format", "cppcheck")
     glob = List("src/alarm.h", "src/measurement.h", "test/**")
-    check = "mise run test"
+    check = new CommandSpec {
+      command = "mise run test"
+      effect = "write"
+    }
   }
 }
 
@@ -49,10 +65,6 @@ hooks {
     fix = true
     stash = "git"
     steps = checkers
-  }
-  ["post-tool-use"] {
-    fix = true
-    steps = linters
   }
   ["fix"] {
     fix = true
