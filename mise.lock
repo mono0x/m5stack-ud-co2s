@@ -1402,9 +1402,10 @@ repository_ids = { repository = "922514152" }
 version = "6.2.0"
 backend = "pipx:platformio"
 specifiers = ["6.2.0"]
-uv = { path = ".mise/locks/pipx-platformio/6.2.0~92b7ea26", digest = "sha256:9668754994e9aa3f3ec1a06203d8c7920b271c37db9f4f6b55b09b585bc90a16" }
+uv = { path = ".mise/locks/pipx-platformio/6.2.0~29ad79fa", digest = "sha256:8bde17997266e89c108ca33efeb0a31042b4f7ebc57836093918de42cfca348a" }
 
 [tools."pipx:platformio".options]
+python = "3.15"
 with = '["pip"]'
 
 [[tools.pkl]]
@@ -1452,7 +1453,10 @@ url_api = "https://api.github.com/repos/apple/pkl/releases/assets/764390372"
 [[tools.python]]
 version = "3.15.3"
 backend = "core:python"
-specifiers = ["3.15.3"]
+specifiers = [
+    "3.15",
+    "3.15.3",
+]
 
 [tools.python."platforms.linux-arm64"]
 checksum = "sha256:f3cc37a6c2bc9e6e7b1dbae6c4b831a9c40721e06030b8421d0dc1669057e46d"

@@ -7,7 +7,7 @@ hk = "2.16.0"
 "github:jdx/arbitre" = "3.1.0"
 # PlatformIO installs packages such as tool-esptoolpy with pip from its own venv,
 # but uv-created venvs do not include pip.
-"pipx:platformio" = { version = "6.2.0", with = ["pip"] }
+"pipx:platformio" = { version = "6.2.0", python = "3.15", with = ["pip"] }
 pkl = "0.33.1"
 python = "3.15.3"
 uv = "0.13.14"
