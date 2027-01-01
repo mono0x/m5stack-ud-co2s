@@ -33,13 +33,7 @@ local checkers = new Mapping<String, Step> {
       effect = "write"
     }
   }
-  ["pkl"] = (Builtins.pkl) {
-    check = new CommandSpec {
-      command = "pkl eval --external-module-reader 'hk=mise exec -- hk read' {{ files }} >/dev/null"
-      effect = "read"
-    }
-  }
-  ["pkl-format"] = Builtins.pkl_format
+  ["hk-validate"] = Builtins.hk_validate
   ["secretlint"] {
     glob = "**/*"
     check = new CommandSpec {

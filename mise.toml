@@ -3,12 +3,11 @@ clang-format = "23.1.7"
 "conda:cppcheck" = "2.22.0"
 dprint = "0.66.3"
 "github:secretlint/secretlint" = { version = "15.2.0", bin = "secretlint" }
-hk = "2.16.0"
+hk = "2.19.0"
 "github:jdx/arbitre" = "3.1.0"
 # PlatformIO installs packages such as tool-esptoolpy with pip from its own venv,
 # but uv-created venvs do not include pip.
 "pipx:platformio" = { version = "6.2.0", python = "3.15", with = ["pip"] }
-pkl = "0.33.1"
 python = "3.15.3"
 uv = "0.13.14"
 
