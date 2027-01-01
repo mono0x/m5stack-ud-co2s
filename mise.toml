@@ -1,5 +1,5 @@
 [tools]
-clang-format = "23.1.8"
+clang-format = "23.1.7"
 "conda:cppcheck" = "2.22.0"
 dprint = "0.67.1"
 "github:secretlint/secretlint" = { version = "15.2.0", bin = "secretlint" }
