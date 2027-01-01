@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>mono0x/renovate-config:maintenance"]
+  "extends": ["github>mono0x/renovate-config:maintenance"],
+  "packageRules": [
+    {
+      "matchManagers": ["mise"],
+      "matchDatasources": ["conda"],
+      "matchPackageNames": ["cppcheck"],
+      "registryUrls": ["https://api.anaconda.org/package/conda-forge/"]
+    }
+  ]
 }
